@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://matthewkim5081.github.io/photos/profile/couple-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130i">
-<link rel="stylesheet" href="christmas.css?v=20261130i">
+<link rel="stylesheet" href="style.css?v=20261130m">
+<link rel="stylesheet" href="christmas.css?v=20261130m">
 <style>
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px;background:var(--bg)}
@@ -67,7 +67,7 @@
 <div>사진 속 다른 분들의 얼굴은 가렸습니다.</div>
 </div></footer>
 
-<script src="photos.js?v=20261130i"></script>
+<script src="photos.js?v=20261130m"></script>
 <script>{
 const P=window.PHOTOS||[];
 const $=id=>document.getElementById(id);
@@ -90,7 +90,7 @@ let x0=null;img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{pass
 img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)step(dx<0?1:-1);x0=null;});
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),0);}
 }</script>
-<script src="music.js?v=20261130i" defer></script>
-<script src="christmas.js?v=20261130i" defer></script>
+<script src="music.js?v=20261130m" defer></script>
+<script src="christmas.js?v=20261130m" defer></script>
 </body>
 </html>
