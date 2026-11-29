@@ -110,7 +110,10 @@ var b=document.createElement('button');b.type='button';b.className='xm-music';
 function label(){b.innerHTML=on?'<i>♪</i> 캐럴 끄기':'<i>♪</i> 캐럴 켜기';b.setAttribute('aria-pressed',on);}
 label();
 b.addEventListener('click',function(){if(on)stop();else start();label();try{localStorage.setItem('xmMusic',on?'1':'0');}catch(e){}});
-document.body.appendChild(b);
+/* PC는 오른쪽 아래, 휴대폰은 화면 아래 도구막대에 가리지 않게 상단 메뉴의 로고 옆에 둠 */
+var mq=matchMedia('(max-width:640px)'),navIn=document.querySelector('nav .in');
+function place(){if(mq.matches&&navIn){var lg=navIn.querySelector('.logo');b.classList.add('in-nav');if(lg)lg.after(b);else navIn.prepend(b);}else{b.classList.remove('in-nav');document.body.appendChild(b);}}
+place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
 /* 전에 켜 두었던 분은 페이지에서 처음 누르거나 터치할 때 이어서 재생 */
 var pref=null;try{pref=localStorage.getItem('xmMusic');}catch(e){}
 if(pref==='1'){var resume=function(e){if(b.contains(e.target))return;document.removeEventListener('pointerdown',resume,true);if(!on){start();label();}};document.addEventListener('pointerdown',resume,true);}

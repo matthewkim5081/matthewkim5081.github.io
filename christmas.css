@@ -51,3 +51,5 @@ a.xmas-bar:hover .pill{text-decoration:none;background:#ffe39a}
 .xm-music[aria-pressed=true] i{animation:xm-note 1s ease-in-out infinite alternate}
 @keyframes xm-note{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.xm-music i{animation:none!important}}
+.xm-music.in-nav{position:static;min-height:34px;padding:0 12px;font-size:13px;box-shadow:none;margin-left:auto}
+.xm-music.in-nav i{font-size:15px}
