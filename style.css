@@ -542,3 +542,5 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 @media(max-width:640px){.acm .ax{font-size:24px}.acm .tl2{font-size:25px}.acm .fst{display:none}}
 @media(max-width:640px){html{scroll-padding-top:104px}}
 @media(max-width:640px){nav ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
+/* 휴대폰 메뉴: 옆으로 넘기지 않고 줄바꿈해서 모두 보이게 */
+@media(max-width:640px){nav ul{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:4px;row-gap:6px}html{scroll-padding-top:130px}}

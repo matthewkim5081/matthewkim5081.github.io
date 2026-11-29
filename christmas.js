@@ -6,7 +6,7 @@ function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k i
 /* 1) 띠 배너 */
 var nav=document.querySelector('nav');
 if(nav){var bar=document.createElement('a');bar.className='xmas-bar';bar.href='nanum.html';
-bar.innerHTML='<b>Everyday Christmas</b><span>일상이 되는 따뜻한 나눔 →</span>';
+bar.innerHTML='<b>Everyday Christmas</b><span class="pill">김일두 리더님의 나눔 이야기 보기 →</span>';
 nav.parentNode.insertBefore(bar,nav);}
 
 /* 2) 내리는 눈 (첫 화면 그림 위에만) */

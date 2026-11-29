@@ -42,3 +42,6 @@ linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
 @keyframes xm-fall{0%{transform:translate(0,0)}50%{transform:translate(18px,400px)}100%{transform:translate(-6px,800px)}}
 @media(max-width:420px){.xmas-bar{font-size:12.5px;gap:2px 8px}.xmas-bar b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.xmas-snow{display:none}.xm-tw{animation:none}}
+.xmas-bar .pill{background:#fff;color:#b52a31;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13.5px;box-shadow:0 1px 4px #0002}
+a.xmas-bar:hover .pill{text-decoration:none;background:#ffe39a}
+@media(max-width:420px){.xmas-bar .pill{font-size:12.5px;padding:2px 10px}}
