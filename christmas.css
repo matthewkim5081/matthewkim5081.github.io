@@ -1,0 +1,38 @@
+/* Everyday Christmas 시즌 테마 — 끄려면 각 페이지의 christmas.css / christmas.js 두 줄만 지우면 됩니다 */
+:root{
+--coral:light-dark(#c8323a,#ff6b6b);
+--gold:light-dark(#c99a2e,#f0c75e);
+--sky1:light-dark(#fbe6df,#1a2740);
+--sky2:light-dark(#eef4f9,#0c1626);
+--snow1:light-dark(#fbfdff,#3a4c5e);
+--snow2:light-dark(#e6eff5,#2c3d4e);
+--snow3:light-dark(#cfdfea,#22334a);
+--snowroad:light-dark(#dbe6ee,#4a5d70);}
+
+/* 띠 배너 */
+.xmas-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;padding:9px 16px;background:var(--coral);color:#fff;text-align:center;font-size:14px;line-height:1.4}
+.xmas-bar b{font-family:"Gowun Batang",serif;font-size:17px;letter-spacing:.01em}
+.xmas-bar b::before,.xmas-bar b::after{content:"✦";color:#ffe39a;font-size:12px;margin:0 7px;vertical-align:2px}
+
+/* 메뉴 아래 전구 줄 */
+nav{border-bottom:0}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:8px;pointer-events:none;
+background:radial-gradient(circle,#e0393f 2.6px,transparent 3.2px) 0 50%/48px 8px repeat-x,
+radial-gradient(circle,#f0c75e 2.6px,transparent 3.2px) 16px 50%/48px 8px repeat-x,
+radial-gradient(circle,#2f9a6a 2.6px,transparent 3.2px) 32px 50%/48px 8px repeat-x,
+linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+
+/* 진한 초록 구역에 은은한 눈 무늬 */
+.who,.contact{background-image:radial-gradient(circle,#ffffff1f 1.5px,transparent 2px),radial-gradient(circle,#ffffff14 1px,transparent 1.5px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px}
+
+/* 히어로 장면 */
+.xm-tw{animation:xm-tw 1.8s ease-in-out infinite alternate}
+.xm-tw:nth-child(3n){animation-delay:.6s}.xm-tw:nth-child(3n+1){animation-delay:1.2s}
+@keyframes xm-tw{from{opacity:1}to{opacity:.35}}
+
+/* 내리는 눈 */
+.xmas-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px 1px #7f9fb8a6;animation:xm-fall linear infinite}
+@keyframes xm-fall{0%{transform:translate(0,0)}50%{transform:translate(18px,400px)}100%{transform:translate(-6px,800px)}}
+@media(max-width:420px){.xmas-bar{font-size:12.5px;gap:2px 8px}.xmas-bar b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.xmas-snow{display:none}.xm-tw{animation:none}}
