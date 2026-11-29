@@ -607,3 +607,15 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 .why3 li{display:grid;gap:4px;background:var(--sage);border-left:4px solid var(--coral);border-radius:0 14px 14px 0;padding:16px 18px}
 .why3 b{font-family:"Gowun Batang",serif;font-size:19px}
 .why3 span{font-size:16px;color:var(--soft)}
+.card.link{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card.link:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0000001a}
+.card.link em{display:inline-block;margin-top:12px;font-style:normal;font-weight:500;color:var(--coral)}
+.fold{margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:0 20px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:18px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary b{font-family:"Gowun Batang",serif;font-size:20px}
+.fold>summary span{font-size:14px;color:var(--soft)}
+.fold>summary::after{content:"+";font-size:24px;line-height:1;color:var(--coral);margin-left:auto}
+.fold[open]>summary::after{content:"−"}
+.fold[open]{padding-bottom:20px}
+.fold>h3.sub:first-of-type{margin-top:8px}
