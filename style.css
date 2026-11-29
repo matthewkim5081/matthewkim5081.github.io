@@ -668,3 +668,8 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 .enrich .en::first-line{color:#fff}
 .enrich .ko{color:#eef6f1}
 .enrich .by{color:#ffe39a}
+
+/* 상단 회원가입 */
+nav ul a.navjoin{color:var(--pine);font-weight:600}
+@media(min-width:641px){nav ul a.navjoin{padding:3px 12px;margin-block:-3px;border:1.5px solid var(--pine);border-radius:999px}nav ul a.navjoin:hover{background:var(--pine);color:#fff}}
+@media(max-width:640px){nav ul a.navjoin{background:var(--pine);border-color:var(--pine);color:#fff}}
