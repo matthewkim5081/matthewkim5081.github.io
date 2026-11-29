@@ -557,6 +557,14 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 .pcard ul b{display:block;color:var(--ink);font-size:15px}
 .pcard sup,.note sup{color:var(--coral);font-size:11px}
 .pgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 브랜드별 색 포인트 (로고 이미지 대신) */
+.pcard[style*="--bc"]{border-top-color:var(--bc);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 7%,var(--bg)) 0,var(--bg) 120px)}
+.pcard[style*="--bc"] .tag{color:color-mix(in srgb,var(--bc) 85%,var(--ink))}
+.pcard[style*="--bc"] .since{background:color-mix(in srgb,var(--bc) 14%,var(--bg));color:color-mix(in srgb,var(--bc) 80%,var(--ink))}
+.pcard[style*="--bc"] ul{border-top-color:color-mix(in srgb,var(--bc) 30%,var(--line))}
+.pcard[style*="--bc"] ul b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bc);margin-right:7px;vertical-align:2px}
+.pcard .pt{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.pcard .mono{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bc);color:#fff;font-family:"Gowun Batang",serif;font-size:18px;font-weight:700;margin-right:10px;flex:none}
 @media(max-width:860px){.pgrid.three{grid-template-columns:minmax(0,1fr)}}
 .hum{display:grid;grid-template-columns:2fr 2fr 2fr;margin-top:18px;border-radius:14px;overflow:hidden;font-size:14px}
 .hum>div{padding:14px 16px;display:grid;gap:2px}
