@@ -64,3 +64,54 @@ if(fam){var man=fam.querySelector(':scope > g');if(man)hat(man,0,-58,17);
 var wife=fam.querySelector('g[transform="translate(106 6)"]');if(wife)hat(wife,0,-58,16);}
 var kid=sc.querySelector('#kid');if(kid)hat(kid,0,-40,11);
 })();
+
+/* 4) 배경음악: 「고요한 밤 거룩한 밤」(1818, 공공 저작물)을 오르골 소리로 브라우저가 직접 연주 — 음원 파일 없음 */
+(function(){
+var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+/* 멜로디 [음(MIDI), 길이(8분음표 단위)] — C장조, 6/8 */
+var M=[[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],
+[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],
+[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
+[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
+[74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],
+[72,3],[67,1],[64,2],[67,3],[65,1],[62,2],[60,12]];
+/* 반 마디(점4분음표)마다 화음 뿌리음 */
+var H='CCCC CCCC GGGG CCCC FFFF CCCC FFFF CCCC GGGG CCCC CCGG CCCC'.replace(/ /g,'').split(''); /* 48개 = 멜로디 144/3 */
+var ROOT={C:48,G:43,F:41};
+var E=0.36, ctx=null, out=null, on=false, timer=null, nextT=0;
+function hz(m){return 440*Math.pow(2,(m-69)/12);}
+function tine(m,t,v,len){ /* 오르골 한 음: 기음 + 배음, 빠른 어택 + 긴 감쇠 */
+  [[1,1],[2,.22],[3,.07],[4.2,.04]].forEach(function(p){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(m)*p[0];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*p[1],t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+len/p[0]+0.05);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+len+0.1);});
+}
+function verb(){ /* 은은한 울림 */
+  var c=ctx.createConvolver(),n=ctx.sampleRate*2.2,b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(var ch=0;ch<2;ch++){var d=b.getChannelData(ch);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}
+  c.buffer=b;return c;
+}
+function play(t0){ /* 한 곡을 t0부터 예약, 곡 길이(초) 반환 */
+  var t=t0;M.forEach(function(n){tine(n[0]+12,t,0.5,2.2);t+=n[1]*E;});
+  H.forEach(function(h,i){var r=ROOT[h]+12,s=t0+i*3*E;tine(r,s,0.28,2.6);tine(r+7,s+E,0.14,1.6);tine(r+12,s+2*E,0.12,1.4);});
+  return t-t0+E*4;
+}
+function loop(){if(!on)return;var now=ctx.currentTime;if(nextT<now+1){nextT=Math.max(nextT,now+0.15);nextT+=play(nextT);}timer=setTimeout(loop,500);}
+function start(){
+  ctx=new AC();var m=ctx.createGain();m.gain.value=0.22;var v=verb(),w=ctx.createGain();w.gain.value=0.35;
+  out=ctx.createGain();out.connect(m);out.connect(v);v.connect(w);w.connect(m);m.connect(ctx.destination);out._m=m;
+  if(ctx.resume)ctx.resume();on=true;nextT=0;loop();
+}
+function stop(){on=false;clearTimeout(timer);if(!ctx)return;var c=ctx,g=out._m.gain;ctx=null;
+  try{g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(0.0001,c.currentTime+0.5);}catch(e){}
+  setTimeout(function(){try{c.close();}catch(e){}},600);}
+var b=document.createElement('button');b.type='button';b.className='xm-music';
+function label(){b.innerHTML=on?'<i>♪</i> 캐럴 끄기':'<i>♪</i> 캐럴 켜기';b.setAttribute('aria-pressed',on);}
+label();
+b.addEventListener('click',function(){if(on)stop();else start();label();try{localStorage.setItem('xmMusic',on?'1':'0');}catch(e){}});
+document.body.appendChild(b);
+/* 전에 켜 두었던 분은 페이지에서 처음 누르거나 터치할 때 이어서 재생 */
+var pref=null;try{pref=localStorage.getItem('xmMusic');}catch(e){}
+if(pref==='1'){var resume=function(e){if(b.contains(e.target))return;document.removeEventListener('pointerdown',resume,true);if(!on){start();label();}};document.addEventListener('pointerdown',resume,true);}
+})();
