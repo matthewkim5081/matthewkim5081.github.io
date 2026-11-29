@@ -132,6 +132,23 @@ form .btn{justify-self:start;border:0;cursor:pointer;font-size:16px}
 .chap h3{margin-bottom:12px;font-size:24px}
 .chap p{font-size:17px}
 .chap p+p{margin-top:14px}
+.give-art{display:block;width:100%;max-width:380px;margin:28px auto 4px;--gold:#c99a2e}
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.acts li{display:grid;gap:4px;border-left:4px solid var(--coral);background:var(--sage);border-radius:0 14px 14px 0;padding:14px 18px}
+.acts b{font-family:"Gowun Batang",serif;font-size:19px}
+.acts span{color:var(--soft);font-size:16px}
+.scrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.scrap figure{margin:0}
+.scrap a{display:block;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px #0000002a;transform:rotate(-1.2deg);transition:transform .2s}
+.scrap figure+figure a{transform:rotate(1.2deg)}
+.scrap a:hover{transform:rotate(0) scale(1.02)}
+.scrap img{display:block;width:100%;height:auto;aspect-ratio:1.36;object-fit:cover}
+.scrap figcaption{margin-top:12px;font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:640px){.scrap{grid-template-columns:1fr}}
+.give{background:var(--sage)}
+.give .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.give h2 span{display:block;font-size:.55em;color:var(--coral);font-family:"Noto Sans KR",sans-serif;font-weight:500;letter-spacing:0;margin-bottom:8px}
+.give p{margin-top:12px;color:var(--soft);max-width:36em}
 .back{display:inline-block;margin-bottom:28px;color:var(--soft);text-decoration:none}
 .closing{background:var(--sage)}
 .closing .in{max-width:900px}

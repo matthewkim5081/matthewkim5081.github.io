@@ -5,8 +5,8 @@ function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k i
 
 /* 1) 띠 배너 */
 var nav=document.querySelector('nav');
-if(nav){var bar=document.createElement('div');bar.className='xmas-bar';
-bar.innerHTML='<b>Everyday Christmas</b><span>일상이 되는 따뜻한 나눔</span>';
+if(nav){var bar=document.createElement('a');bar.className='xmas-bar';bar.href='nanum.html';
+bar.innerHTML='<b>Everyday Christmas</b><span>일상이 되는 따뜻한 나눔 →</span>';
 nav.parentNode.insertBefore(bar,nav);}
 
 /* 2) 내리는 눈 (첫 화면 그림 위에만) */
@@ -29,7 +29,7 @@ var sun=sc.querySelector('.sun');if(sun)sun.setAttribute('opacity','.7');
 var tg=sc.querySelector('#trees');
 if(tg){var xs=[60,170,300,1010,1360,1420,420],seed=7,r=function(){return (seed=seed*16807%2147483647)/2147483647;};
 tg.innerHTML='';
-xs.forEach(function(x){var hh=80+r()*70,y=575+r()*35,w=hh*.36,g=el('g',{transform:'translate('+x+' '+y+')'},tg);
+xs.forEach(function(x){var hh=(80+r()*70)*(x<500?.62:1),y=575+r()*35+(x<500?18:0),w=hh*.36,g=el('g',{transform:'translate('+x+' '+y+')'},tg);
 el('rect',{x:-5,y:-6,width:10,height:22,fill:'#3b2e26'},g);
 for(var k=0;k<3;k++){var top=-hh+k*hh*.26,bot=-hh*.42+k*hh*.24,ww=w*(.6+k*.25);
 el('path',{d:'M0 '+top+' L'+ww+' '+bot+' L'+(-ww)+' '+bot+'Z',fill:k%2?'#1d6650':'#185a47'},g);
