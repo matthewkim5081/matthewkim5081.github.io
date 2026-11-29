@@ -619,3 +619,9 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 .fold[open]>summary::after{content:"−"}
 .fold[open]{padding-bottom:20px}
 .fold>h3.sub:first-of-type{margin-top:8px}
+.cta .big.call{background:#fff;border-color:#fff;color:var(--pine,#11483a)}
+.cta .big.call b{font-size:20px;letter-spacing:.01em}
+.cta .big.soft{background:transparent;border-style:dashed;font-size:16px}
+.cta .big.soft:hover{filter:none}
+.mart{margin-top:16px;padding:16px 20px;border-radius:16px;background:color-mix(in srgb,var(--coral) 9%,var(--bg));border-left:4px solid var(--coral);font-size:17px;line-height:1.7}
+.mart b{color:var(--coral)}
