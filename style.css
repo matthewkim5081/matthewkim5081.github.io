@@ -444,8 +444,13 @@ footer .in{display:grid;gap:6px}
 .gal figcaption{padding:28px 12px 10px}
 .gal figcaption b{font-size:17px}
 .gal figcaption span{display:none}
-nav ul li:not(:last-child){display:none}
-nav ul a{color:var(--coral);font-weight:500}}
+nav{padding-block:10px 8px}
+nav .in{row-gap:8px}
+nav ul{flex:1 0 100%;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:2px 4px 4px;font-size:14px}
+nav ul::-webkit-scrollbar{display:none}
+nav ul li{flex:none}
+nav ul a{display:block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;color:var(--ink)}
+nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:500}}
 @media(prefers-reduced-motion:no-preference){.sun{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:.4}}}
 
 /* 고객 혜택 페이지 */
@@ -535,3 +540,5 @@ nav ul a{color:var(--coral);font-weight:500}}
 @media(max-width:640px){.acm .ax{font-size:20px}.acm .tl2{font-size:22px}}
 @media(max-width:560px){.steps.ico li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;padding:16px}.steps.ico .si{grid-row:span 2;margin:0;width:24px;height:24px;padding:10px}.steps.ico p{margin-top:2px}}
 @media(max-width:640px){.acm .ax{font-size:24px}.acm .tl2{font-size:25px}.acm .fst{display:none}}
+@media(max-width:640px){html{scroll-padding-top:104px}}
+@media(max-width:640px){nav ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
