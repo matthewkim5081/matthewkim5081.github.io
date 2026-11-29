@@ -551,6 +551,13 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 .pcard dt{font-weight:700;color:var(--pine2)}
 .pcard dd{margin:0 0 6px;color:var(--soft)}
 .tint .pcard{background:var(--bg)}
+.pcard .tag{display:inline-block;font-size:13px;font-weight:500;color:var(--coral);margin-bottom:4px}
+.pcard .since{font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:500;color:var(--pine2);background:var(--sage);border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+.pcard ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:14px;color:var(--soft)}
+.pcard ul b{display:block;color:var(--ink);font-size:15px}
+.pcard sup,.note sup{color:var(--coral);font-size:11px}
+.pgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.pgrid.three{grid-template-columns:minmax(0,1fr)}}
 .hum{display:grid;grid-template-columns:2fr 2fr 2fr;margin-top:18px;border-radius:14px;overflow:hidden;font-size:14px}
 .hum>div{padding:14px 16px;display:grid;gap:2px}
 .hum b{font-size:18px}
@@ -579,3 +586,12 @@ nav ul li:last-child a{background:var(--coral);border-color:var(--coral);color:#
 @media(max-width:640px){.pgrid,.hgrid{grid-template-columns:minmax(0,1fr)}.hum{grid-template-columns:minmax(0,1fr)}}
 /* 휴대폰 메뉴: 옆으로 넘기지 않고 줄바꿈해서 모두 보이게 */
 @media(max-width:640px){nav ul{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:4px;row-gap:6px}html{scroll-padding-top:130px}}
+/* 배경음악 버튼 */
+.bgm{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:500 14px "Noto Sans KR",sans-serif;box-shadow:0 4px 14px #0003;cursor:pointer;white-space:nowrap}
+.bgm i{font-style:normal;font-size:17px}
+.bgm[aria-pressed=true]{background:var(--pine2)}
+.bgm[aria-pressed=true] i{animation:bgm-note 1s ease-in-out infinite alternate}
+@keyframes bgm-note{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
+.bgm.in-nav{position:static;min-height:34px;padding:0 12px;font-size:13px;box-shadow:none;margin-left:auto}
+.bgm.in-nav i{font-size:15px}
+@media (prefers-reduced-motion:reduce){.bgm i{animation:none!important}}
