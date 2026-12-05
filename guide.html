@@ -175,21 +175,49 @@
 <div class="nt">줄인 유통·광고 비용 → 제품을 알린 사람에게 보상(후원수당)</div>
 </div>
 <h3 class="sub">모두가 함께 이기는 구조</h3>
+<style>
+.win .wflow{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;stroke-dasharray:3 15;opacity:0}
+.win .wn,.win .wb{transform-box:fill-box;transform-origin:center}
+.win .wb rect{fill:var(--ink)}
+.win .wt .t1{fill:var(--coral)}.win .wt .t2{fill:var(--pine2)}.win .wt .t3{fill:#c98a2b}
+@media(prefers-reduced-motion:no-preference){
+.win.anim .wn,.win.anim .wb,.win.anim .wmid{opacity:0}
+.win.on .wn{animation:wpop .6s cubic-bezier(.3,1.6,.5,1) both,wbeat 3.6s ease-in-out infinite}
+.win.on .wn1{animation-delay:0s,2.4s}.win.on .wn2{animation-delay:.3s,3.6s}.win.on .wn3{animation-delay:.6s,4.8s}
+.win.on .wb{animation:wpop .5s cubic-bezier(.3,1.8,.5,1) both,whop 3.6s ease-in-out infinite}
+.win.on .wb1{animation-delay:1s,2.4s}.win.on .wb2{animation-delay:1.3s,3.6s}.win.on .wb3{animation-delay:1.6s,4.8s}
+.win.on .wmid{animation:wfade .7s ease-out 1.9s both}
+.win.on .wt tspan{animation:wlit 3.6s ease-in-out infinite}
+.win.on .wt .t1{animation-delay:2.4s}.win.on .wt .t2{animation-delay:3.6s}.win.on .wt .t3{animation-delay:4.8s}
+.win.on .wflow{animation:wfade .6s ease-out 2s both,wdash 1.1s linear 2s infinite}
+@keyframes wpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes wbeat{0%,40%,100%{transform:scale(1)}18%{transform:scale(1.09)}}
+@keyframes whop{0%,40%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(-7px) scale(1.12)}}
+@keyframes wlit{0%,45%,100%{opacity:.6}18%{opacity:1}}
+@keyframes wfade{from{opacity:0;transform:translateY(6px)}to{opacity:.95;transform:none}}
+@keyframes wdash{to{stroke-dashoffset:-18}}
+}
+</style>
 <div class="win">
-<svg viewBox="0 0 360 320" role="img" aria-label="소비자, 사업자, 회사가 삼각형으로 서로 이어져 모두에게 이익이 돌아가는 구조">
+<svg viewBox="0 0 360 320" role="img" aria-label="소비자, 사업자, 회사가 삼각형으로 서로 이어져 셋 모두가 이기는 구조">
 <g fill="none" stroke-width="3" class="wl"><path d="M180 70 70 250M180 70l110 180M70 250h220"/></g>
+<path class="wflow" d="M180 70 70 250h220z"/>
 <g font-family="Noto Sans KR,sans-serif" text-anchor="middle">
-<circle cx="180" cy="62" r="50" class="wc1"/><text x="180" y="58" font-size="17" font-weight="700" fill="#fff">소비자</text><text x="180" y="80" font-size="12" fill="#fff">좋은 제품</text>
-<circle cx="70" cy="252" r="50" class="wc2"/><text x="70" y="248" font-size="17" font-weight="700" fill="#fff">사업자</text><text x="70" y="270" font-size="12" fill="#fff">내 사업의 기회</text>
-<circle cx="290" cy="252" r="50" class="wc3"/><text x="290" y="248" font-size="17" font-weight="700" fill="#fff">회사</text><text x="290" y="270" font-size="12" fill="#fff">신뢰와 성장</text>
-<text x="180" y="196" font-size="19" font-weight="700" class="wt">WIN·WIN·WIN</text><text x="180" y="220" font-size="13" class="wt2">모두가 이기는 구조</text>
+<g class="wn wn1"><circle cx="180" cy="62" r="50" class="wc1"/><text x="180" y="58" font-size="17" font-weight="700" fill="#fff">소비자</text><text x="180" y="80" font-size="12" fill="#fff">좋은 제품</text></g>
+<g class="wn wn2"><circle cx="70" cy="252" r="50" class="wc2"/><text x="70" y="248" font-size="17" font-weight="700" fill="#fff">사업자</text><text x="70" y="270" font-size="12" fill="#fff">내 사업의 기회</text></g>
+<g class="wn wn3"><circle cx="290" cy="252" r="50" class="wc3"/><text x="290" y="248" font-size="17" font-weight="700" fill="#fff">회사</text><text x="290" y="270" font-size="12" fill="#fff">신뢰와 성장</text></g>
+<g class="wb wb1"><rect x="226" y="8" width="50" height="22" rx="11"/><text x="251" y="24" font-size="12" font-weight="700" fill="#fff">WIN!</text></g>
+<g class="wb wb2"><rect x="6" y="176" width="50" height="22" rx="11"/><text x="31" y="192" font-size="12" font-weight="700" fill="#fff">WIN!</text></g>
+<g class="wb wb3"><rect x="304" y="176" width="50" height="22" rx="11"/><text x="329" y="192" font-size="12" font-weight="700" fill="#fff">WIN!</text></g>
+<g class="wmid"><text x="180" y="196" font-size="19" font-weight="700" class="wt"><tspan class="t1">WIN</tspan>·<tspan class="t2">WIN</tspan>·<tspan class="t3">WIN</tspan></text><text x="180" y="220" font-size="13" font-weight="700" class="wt2">셋 모두 WIN하는 구조!</text></g>
 </g></svg>
 <ul class="farmlist">
-<li><b>소비자</b>광고비가 덜 붙은 좋은 제품을 쓰고, 마음에 들지 않으면 만족 보증으로 돌려받아요.</li>
+<li><b>소비자</b>광고비가 덜 붙은 좋은 제품을 쓰고, 써 본 뒤에도 품질이 마음에 들지 않으면 만족 보증으로 돌려받아요.</li>
 <li><b>사업자</b>매장, 직원, 재고 없이 내 사업을 시작해요. 시간은 스스로 정하고, 노력한 만큼 정직하게 보상받아요.</li>
 <li><b>회사</b>광고 대신 제품을 직접 써 본 사람들의 추천으로 믿을 수 있는 고객을 만나요.</li>
 </ul>
 </div>
+<script>(function(){var w=document.querySelector('.win');if(!w||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.classList.add('anim');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add('on');o.disconnect()}},{threshold:.35});o.observe(w)})()</script>
 
 <h3 class="sub">보상의 기본: PV와 BV</h3>
 <p class="lead" style="margin-top:8px">암웨이 제품에는 가격과 함께 두 가지 점수가 정해져 있어요. 한 달 동안 나와 내 그룹이 구매한 점수를 모아 후원수당(캐시백)이 정해져요.</p>
